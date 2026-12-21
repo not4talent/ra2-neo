@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose the Caganer, Neo opponents, the full pack or your own mix of features for classic Red Alert 2 skirmishes.">
+  <meta name="theme-color" content="#101523">
+  <meta name="robots" content="noindex, nofollow">
+  
+  <link rel="preload" as="image" href="theme-full.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="theme-catalan.webp" fetchpriority="low">
+  <link rel="preload" as="image" href="theme-neo.webp" fetchpriority="low">
+  <link rel="preload" as="image" href="theme-crate.webp" fetchpriority="low">
+  <title>Ra2 NEO | Red Alert 2 skirmish mods</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="chooser.js" defer></script>
+  
+</head>
+<body class="art-full art-catalan art-neo art-crate" data-theme="full">
+  <div class="edition-backdrop" aria-hidden="true"></div>
+  <div class="edition-anchors" aria-hidden="true"><span id="full"></span><span id="catalunya-edition"></span><span id="ai"></span><span id="crates"></span><span id="catalunya"></span><span id="spain"></span><span id="china"></span><span id="autosave"></span><span id="custom"></span><span id="caganer"></span><span id="catalunya-only"></span><span id="multiplayer"></span></div>
+  <a class="skip" href="#downloads">Skip to pack chooser</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="publisher" href="#top"><span class="publisher-mark" aria-hidden="true">N</span>Not For Talent</a>
+      <nav aria-label="Main"><a href="#downloads">Choose a pack</a><a id="features-link" href="#features">What’s included</a><a href="#guide">Install &amp; help</a></nav>
+    </div>
+  </header>
+  <main id="top" class="wrap">
+    <section class="intro" aria-labelledby="name">
+      <div>
+        
+        <p class="platform">Website preview · Mod downloads are coming later</p>
+        <p class="platform">Classic Red Alert 2 · Windows skirmish</p>
+        <h1 id="name"><span id="edition-name">Ra2</span> <span id="edition-accent">NEO</span></h1>
+        <p class="lede" id="edition-intro">A mod for classic Red Alert 2 skirmishes with new Neo opponents, four special crate vehicles, and rotating autosaves. Play as Catalunya with the Caganer, Spain with the Teruel, or China with the Chinese Spy.</p>
+      </div>
+      <div class="game-requirement">
+        <p>Free to play with your own copy of classic <strong>Command &amp; Conquer Red Alert 2</strong>.</p>
+        <p class="ea-notice">EA has not endorsed and does not support this product.</p>
+      </div>
+    </section>
+    <section id="downloads" aria-labelledby="downloads-title" tabindex="-1">
+      <h2 id="downloads-title">Choose a starting pack</h2>
+      <nav class="preset-nav" aria-label="Starting packs">
+        <a class="preset full" href="#full" data-preset="full" aria-current="true"><strong>Full Pack</strong><span>Start with everything <b aria-hidden="true">↗</b></span></a>
+        <a class="preset catalan" href="#catalunya" data-preset="catalunya-edition"><strong>Catalunya Edition</strong><span>Play as Catalunya <b aria-hidden="true">↗</b></span></a>
+        <a class="preset neo" href="#ai" data-preset="ai"><strong>Neo AI</strong><span>Play against Neo <b aria-hidden="true">↗</b></span></a>
+        <a class="preset crate" href="#crates" data-preset="crates"><strong>Crate rewards</strong><span>Start with crates <b aria-hidden="true">↗</b></span></a>
+        <a class="preset multiplayer" href="#multiplayer" data-preset="multiplayer"><strong>Multiplayer</strong><span>LAN co-op in development <b aria-hidden="true">↗</b></span></a>
+      </nav>
+      <div class="workspace" id="selection" data-appearance="full">
+        <div class="pack-stories">
+          <article class="pack-story" data-pack="catalunya-edition" aria-labelledby="catalunya-edition-heading" hidden>
+            <h2 id="catalunya-edition-heading" tabindex="-1">Ra2: Catalunya Edition</h2><p class="story-hook">Take Catalunya into skirmish.</p>
+            <p class="story-description">Defend the coast with the Caganer, an amphibious infantry unit with his own voice lines and explosive traps.</p>
+            <div class="story-media"><figure class="capture capture-trailer" id="media-trailer" tabindex="-1"><div class="capture-frame"><div class="capture-placeholder"><p class="media-type">Trailer placeholder</p><p>Choose English subtitles or original Catalan.</p></div></div><figcaption id="media-trailer-caption"><strong>Catalunya Edition trailer</strong></figcaption></figure><figure class="capture capture-catalunya-edition" id="media-catalunya-edition" tabindex="-1"><div class="capture-frame"><div class="capture-placeholder"><p class="media-type">Menu clip or still placeholder</p><p>Show the themed main menu and skirmish panel.</p></div></div><figcaption id="media-catalunya-edition-caption"><strong>The Catalunya Edition menus</strong></figcaption></figure><figure class="capture capture-caganer" id="media-caganer" tabindex="-1"><div class="capture-frame"><div class="capture-placeholder"><p class="media-type">Short clip placeholder</p><p>Follow the Caganer from the beach into the water. Show a pile placement or contact attack.</p></div></div><figcaption id="media-caganer-caption"><strong>The Caganer at the waterline</strong></figcaption></figure></div><a href="#catalunya-only" data-preset="catalunya">Want Catalunya with the original menus?</a>
+            <a class="mobile-customize" href="#builder">Customize this pack ↓</a>
+          </article>
+          <article class="pack-story" data-pack="ai" aria-labelledby="ai-heading" hidden>
+            <h2 id="ai-heading" tabindex="-1">Ra2 NEO AI</h2><p class="story-hook">Expect attacks from more than one direction.</p>
+            <p class="story-description">Neo mixes small surprise raids with large coordinated offensives. It can change its approach after losses, send escorts to cover a fleet and land troops on the coast.</p>
+            <div class="story-media"><figure class="capture capture-neo-lobby" id="media-neo-lobby" tabindex="-1"><div class="capture-frame"><div class="capture-placeholder"><p class="media-type">Skirmish setup placeholder</p><p>Show the Neo difficulty choices and aggression slider in the lobby.</p></div></div><figcaption id="media-neo-lobby-caption"><strong>Choosing Neo opponents</strong></figcaption></figure><figure class="capture capture-neo" id="media-neo" tabindex="-1"><div class="capture-frame"><div class="capture-placeholder"><p class="media-type">Short clip placeholder</p><p>Follow an escorted fleet or hovercraft unloading. Include enough of the coast to show its route.</p></div></div><figcaption id="media-neo-caption"><strong>Neo brings a fleet</strong></figcaption></figure></div><ol class="quick-guide"><li>Open Skirmish and pick a Neo opponent.</li><li>Start on Easy or lower the aggression slider for a gentler opening.</li><li>Add Classic opponents to the same match if you like.</li></ol><a href="#info-ai">How Neo plays</a>
+            <a class="mobile-customize" href="#builder">Customize this pack ↓</a>
+          </article>
+          <article class="pack-story" data-pack="full" aria-labelledby="full-heading">
+            <h2 id="full-heading" tabindex="-1">Ra2 NEO</h2><p class="story-hook">Build your skirmish pack.</p>
+            <p class="story-description">Choose the features you want and the menu style. The list below explains what your selection adds.</p>
+            <div class="story-media"><figure class="capture capture-skirmish" id="media-skirmish" tabindex="-1"><div class="capture-frame"><div class="capture-placeholder"><p class="media-type">Screenshot placeholder</p><p>A wide shot of a coastal base and fleet. Keep the sidebar and minimap in frame.</p></div></div><figcaption id="media-skirmish-caption"><strong>A Caganer beach ambush</strong></figcaption></figure></div>
+            <a class="mobile-customize" href="#builder">Customize this pack ↓</a>
+          </article>
+          <article class="pack-story" data-pack="crates" aria-labelledby="crates-heading" hidden>
+            <h2 id="crates-heading" tabindex="-1">Crate rewards</h2><p class="story-hook">Find them in crates. Earn the right to build them.</p>
+            <p class="story-description">Adjust how many crates appear on the map. Find three of the same special vehicle in a single match to unlock it at the War Factory for the rest of that match.</p>
+            <div class="story-media"><figure class="capture capture-crates" id="media-crates" tabindex="-1"><div class="capture-frame"><div class="capture-placeholder"><p class="media-type">Screenshot placeholder</p><p>Show a crate pickup or an unlocked vehicle in the War Factory sidebar.</p></div></div><figcaption id="media-crates-caption"><strong>The four crate vehicles</strong></figcaption></figure></div><a href="#info-crates">See the four vehicles and crate settings</a>
+            <a class="mobile-customize" href="#builder">Customize this pack ↓</a>
+          </article>
+          <article class="pack-story" data-pack="catalunya" aria-labelledby="catalunya-heading" hidden>
+            <h2 id="catalunya-heading" tabindex="-1">Catalunya</h2><p class="story-hook">The Caganer with the original menus.</p>
+            <p class="story-description">Play as Catalunya with its own flag and the Caganer, an amphibious infantry unit with his own voice lines. Spain and the themed menus are in Catalunya Edition.</p>
+            <div class="story-media"><figure class="capture capture-caganer" id="media-caganer-solo" tabindex="-1"><div class="capture-frame"><div class="capture-placeholder"><p class="media-type">Short clip placeholder</p><p>Follow the Caganer from the beach into the water. Show a pile placement or contact attack.</p></div></div><figcaption id="media-caganer-solo-caption"><strong>The Caganer at the waterline</strong></figcaption></figure></div><a href="#catalunya-edition" data-preset="catalunya-edition">See Catalunya Edition</a>
+            <a class="mobile-customize" href="#builder">Customize this pack ↓</a>
+          </article>
+          <article class="pack-story" data-pack="spain" aria-labelledby="spain-heading" hidden>
+            <h2 id="spain-heading" tabindex="-1">Spain</h2><p class="story-hook">Bring the Teruel.</p>
+            <p class="story-description">Launch a six-rocket salvo from behind your front line.</p>
+            
+            <a class="mobile-customize" href="#builder">Customize this pack ↓</a>
+          </article>
+          <article class="pack-story" data-pack="china" aria-labelledby="china-heading" hidden>
+            <h2 id="china-heading" tabindex="-1">China</h2><p class="story-hook">Steal a rival’s specialist designs.</p>
+            <p class="story-description">Infiltrate with the Chinese Spy to unlock installed designs from another country.</p>
+            
+            <a class="mobile-customize" href="#builder">Customize this pack ↓</a>
+          </article>
+          <article class="pack-story" data-pack="autosave" aria-labelledby="autosave-heading" hidden>
+            <h2 id="autosave-heading" tabindex="-1">Rotating autosaves</h2><p class="story-hook">Take another shot at that defence.</p>
+            <p class="story-description">Keep three rotating skirmish saves with Classic or Neo opponents.</p>
+            
+            <a class="mobile-customize" href="#builder">Customize this pack ↓</a>
+          </article>
+          <article class="pack-story" data-pack="custom" aria-labelledby="custom-heading" hidden>
+            <h2 id="custom-heading" tabindex="-1">Custom pack</h2><p class="story-hook">Choose the parts you want.</p>
+            <p class="story-description">Pick the features and menus, then review what will be installed.</p>
+            
+            <a class="mobile-customize" href="#builder">Customize this pack ↓</a>
+          </article></div>
+        <section class="builder" id="builder" aria-labelledby="builder-title" tabindex="-1">
+          <div class="builder-head">
+            <h2 id="builder-title">Your pack</h2>
+            <a href="#custom" data-preset="custom" data-reset>Start from scratch</a>
+          </div>
+          <form id="pack-form">
+            <fieldset>
+              <legend>Features</legend>
+              <div class="feature-group" role="group" aria-label="Playable countries"><p>Playable countries</p><div class="checks">
+      <div class="check-row">
+        <label><input type="checkbox" name="feature" value="catalunya" checked>
+        <span>Catalunya + Caganer</span></label>
+        <a href="#info-catalunya" data-feature-info="catalunya" aria-label="About Catalunya">About</a>
+      </div>
+      <div class="check-row">
+        <label><input type="checkbox" name="feature" value="spain" checked>
+        <span>Spain</span></label>
+        <a href="#info-spain" data-feature-info="spain" aria-label="About Spain">About</a>
+      </div>
+      <div class="check-row">
+        <label><input type="checkbox" name="feature" value="china" checked>
+        <span>China</span></label>
+        <a href="#info-china" data-feature-info="china" aria-label="About China">About</a>
+      </div></div></div><div class="feature-group" role="group" aria-label="Skirmish options"><p>Skirmish options</p><div class="checks">
+      <div class="check-row">
+        <label><input type="checkbox" name="feature" value="ai" checked>
+        <span>Ra2 NEO AI</span></label>
+        <a href="#info-ai" data-feature-info="ai" aria-label="About Ra2 NEO AI">About</a>
+      </div>
+      <div class="check-row">
+        <label><input type="checkbox" name="feature" value="crates" checked>
+        <span>Crate rewards</span></label>
+        <a href="#info-crates" data-feature-info="crates" aria-label="About Crate rewards">About</a>
+      </div>
+      <div class="check-row">
+        <label><input type="checkbox" name="feature" value="autosave" checked>
+        <span>Rotating autosaves</span></label>
+        <a href="#info-autosave" data-feature-info="autosave" aria-label="About Rotating autosaves">About</a>
+      </div></div></div>
+            </fieldset>
+            <aside class="feature-preview" id="feature-preview" aria-labelledby="feature-preview-title" tabindex="-1" hidden>
+              <div><h3 id="feature-preview-title"></h3><button type="button" class="dismiss-preview" aria-label="Close feature summary">×</button></div>
+              <p></p><details class="feature-preview-more"><summary>Full details</summary><div></div></details>
+            </aside>
+            <label class="theme-select">Menus
+              <select id="presentation" name="presentation">
+                <option value="stock" selected>Original Red Alert 2</option><option value="catalan">Catalunya Edition</option>
+              </select>
+            </label>
+          </form>
+          <div class="receipt" id="receipt" aria-live="polite" aria-atomic="true"></div>
+          <noscript><p>Enable JavaScript to build a custom selection.</p></noscript>
+        </section>
+      </div>
+      <article class="panel multiplayer-view" id="multiplayer-view" aria-labelledby="multiplayer-heading" hidden>
+        <h2 id="multiplayer-heading" tabindex="-1">LAN co-op against Neo</h2>
+        <p>We’re exploring two ways to play over LAN: team up against Neo with the original roster, or play with friends using the full mod. Multiplayer is in private development. The current release is for solo skirmish only.</p><p class="availability">Download unavailable</p>
+      </article>
+    </section>
+    
+    <section id="features" class="reference" aria-labelledby="features-title" tabindex="-1">
+      <h2 id="features-title">What each feature adds</h2>
+      <div class="feature-list">
+      <details class="feature-detail" id="info-catalunya">
+        <summary>Catalunya</summary>
+        <div class="feature-copy"><p>Play as Catalunya under its own flag. Its special unit is the Caganer, an amphibious infantryman inspired by the Catalan Christmas figurine, with his own voice lines. He can lay or stack explosive piles on land or water, or sacrifice himself in a contact attack against eligible enemy units, including ships. A triggered pile can damage friendly buildings too.</p>
+        <p><a href="#catalunya">Ra2: Catalunya Edition</a> also includes Spain and Catalunya-themed menus.</p>
+        <div class="feature-actions">
+          <a href="#catalunya-only" data-preset="catalunya">Start with only Catalunya</a>
+          <a href="#selection">Back to your pack ↑</a>
+        </div></div>
+      </details>
+      <details class="feature-detail" id="info-spain">
+        <summary>Spain</summary>
+        <div class="feature-copy"><p>Play as Spain and send a six-rocket salvo from the Teruel into an enemy position. Includes Spain’s flag, loading art and audio. Check the listed requirements for the Teruel’s sound.</p>
+        
+        <div class="feature-actions">
+          <a href="#spain" data-preset="spain">Start with only Spain</a>
+          <a href="#selection">Back to your pack ↑</a>
+        </div></div>
+      </details>
+      <details class="feature-detail" id="info-china">
+        <summary>China</summary>
+        <div class="feature-copy"><p>Infiltrate a rival’s building as China. If Catalunya is installed and in the match, stealing its designs can let you make your own Caganer. Only installed designs are available. Dogs and other detectors can expose the spy.</p>
+        
+        <div class="feature-actions">
+          <a href="#china" data-preset="china">Start with only China</a>
+          <a href="#selection">Back to your pack ↑</a>
+        </div></div>
+      </details>
+      <details class="feature-detail" id="info-ai">
+        <summary>Ra2 NEO AI</summary>
+        <div class="feature-copy"><p>Neo can attack from several angles even in a 1v1. Expect anything from a small surprise raid to a coordinated invasion. It uses attack and support units together, sends escorts with fleets, and can change routes or tactics after taking losses.</p>
+        <p>Use the <strong>Neo AI aggression</strong> slider to dial back the pressure while you learn, especially if you’re facing several Neo opponents.</p>
+        <div class="feature-actions">
+          <a href="#ai" data-preset="ai">Start with only Ra2 NEO AI</a>
+          <a href="#selection">Back to your pack ↑</a>
+        </div></div>
+      </details>
+      <details class="feature-detail" id="info-crates">
+        <summary>Crate rewards</summary>
+        <div class="feature-copy"><p>Set how many crates appear, then look for the Magnetron, Gattling Tank, Chaos Drone and Mastermind among their rewards. Collect three of the same model in one match to unlock it at the appropriate War Factory for that match. Production costs credits.</p>
+        <dl class="vehicles">
+          <div><dt>Magnetron</dt><dd>Lifts enemy vehicles and pulls them in.</dd></div>
+          <div><dt>Gattling Tank</dt><dd>Fires faster as it spins up and can shoot at aircraft.</dd></div>
+          <div><dt>Chaos Drone</dt><dd>Releases gas that can turn nearby troops against each other.</dd></div>
+          <div><dt>Mastermind</dt><dd>Controls multiple enemies and can overload if it takes on too many.</dd></div>
+        </dl>
+        <p>Two Magnetrons and one Mastermind leave you one Magnetron short. Each model counts separately.</p>
+        <details><summary>How the two crate controls work</summary>
+          <p>Turn on <strong>Crates Appear</strong> in the skirmish lobby. <strong>Crates on map</strong> changes how many crates you can find.</p>
+          <p><strong>Crate unit cap (50)</strong> converts qualifying vehicle rewards into cash when you already have more than 50 vehicles. Uncheck it to keep rolling for vehicles above 50. You can still build vehicles and grow your army either way. Crate rewards are random.</p>
+        </details>
+        <div class="feature-actions">
+          <a href="#crates" data-preset="crates">Start with only Crate rewards</a>
+          <a href="#selection">Back to your pack ↑</a>
+        </div></div>
+      </details>
+      <details class="feature-detail" id="info-autosave">
+        <summary>Rotating autosaves</summary>
+        <div class="feature-copy"><p>Keep three rotating skirmish saves. Once all three slots fill, the next automatic save replaces the oldest. Use this on its own with Classic opponents, or combine it with Neo.</p>
+        <p>Use the game’s load menu to return to a rotating save.</p>
+        <div class="feature-actions">
+          <a href="#autosave" data-preset="autosave">Start with only Rotating autosaves</a>
+          <a href="#selection">Back to your pack ↑</a>
+        </div></div>
+      </details></div>
+    </section>
+    <section id="guide" class="reference" aria-labelledby="guide-title" tabindex="-1">
+      <h2 id="guide-title">Install &amp; help</h2>
+      <ol class="guide-list"><li><strong>Install.</strong> Close the game and use Extract All outside your game folder. Keep Setup.exe with its Data folder. Open Setup.exe, check the selected game folder, and click Install. If you have the offline installer, choose your features and menu first.</li><li><strong>Play.</strong> Choose Play in Steam and launch Red Alert 2. On a supported classic install, open Ra2.exe in your game folder. Open Single Player, then Skirmish. If you installed Neo, scroll below Brutal Enemy to find the Neo opponents.</li><li><strong>Change packs or menus.</strong> Close the game, open Setup.exe and select your game folder. Click Restore original, then reinstall with the pack and menu you want.</li><li><strong>Restore the original game.</strong> Close the game and click Restore original in Setup. Keep the .Ra2NEO-original backup folder until restoration finishes. Restore the original game before updating or verifying game files.</li><li><strong>Save compatibility.</strong> Keep saves with the version and feature selection that made them. Back up saves before updating and start a fresh skirmish when changing features.</li></ol><p>Tested store and language requirements will be listed with each download.</p>
+      <div class="support-grid">
+        <div class="panel">
+          <h3>Quick answers</h3>
+          <details><summary>Can I keep Classic opponents?</summary><p>Yes. Leave Neo AI unchecked for Classic-only skirmishes. With Neo AI installed, you can still choose Classic opponents in the lobby.</p></details>
+          <details><summary>Do I need Yuri’s Revenge?</summary><p>We’re confirming the expansion requirements for each final download. The mod plays in classic Red Alert 2.</p></details>
+          <details><summary>How do I get Catalunya with the original menus?</summary><p>Start with <a href="#catalunya" data-preset="catalunya-edition">Catalunya Edition</a> and choose <strong>Original Red Alert 2</strong> under <strong>Menus</strong> to keep Catalunya and Spain. You can also choose the menu in the offline installer. For Catalunya and the Caganer on their own, <a href="#catalunya-only" data-preset="catalunya">start with Catalunya alone</a>.</p></details>
+          <details><summary>Can I continue an old save?</summary><p>Keep existing saves with the version and pack that made them. Back them up before updating or restoring the game. Start a fresh skirmish when changing packs.</p></details>
+        </div>
+        <div class="panel" id="support">
+          <h3>Report a bug</h3>
+          <p>For Setup problems, include the ZIP name, selected features and menu style, Windows version, game store and language, and the step that failed. For gameplay bugs, include the map, opponent type and difficulty, and what you did before the problem.</p>
+          <p>Leave out personal details, file paths, saves and game files.</p>
+          <p><button class="button primary" type="button" disabled>Report a problem</button></p><p>Online reporting opens with the public release.</p>
+        </div>
+      </div>
+    </section>
+    <section id="changelog" class="reference" tabindex="-1" aria-labelledby="changelog-title">
+      <h2 id="changelog-title">Changelog &amp; credits</h2>
+      <p>The changelog will appear here with the first public release.</p>
+      <p>Mod development and playtesting by the Ra2 NEO team. Red Alert 2 was developed by Westwood Studios.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot"><p>Not For Talent · Unofficial fan project</p><div><a href="#top">Back to top ↑</a></div></div>
+  </footer>
+  <script type="application/json" id="pack-data">{"order": ["catalunya", "spain", "ai", "crates", "china", "autosave"], "names": {"catalunya": "Catalunya + Caganer", "spain": "Spain", "ai": "Ra2 NEO AI", "crates": "Crate rewards", "china": "China", "autosave": "Rotating autosaves"}, "summaries": {"catalunya": "Play as Catalunya with its own flag and the Caganer, its special infantry unit.", "spain": "Play as Spain and bombard targets with the Teruel rocket launcher.", "ai": "Add Neo Easy, Neo Medium and Neo Brutal alongside the Classic opponents.", "crates": "Find the Magnetron, Gattling Tank, Chaos Drone and Mastermind. Collect three of a kind to unlock production.", "china": "Infiltrate rival buildings with the Chinese Spy to steal special technology.", "autosave": "Keep three rotating skirmish saves, including with Classic opponents."}, "heroes": {"full": ["Ra2", "NEO", "A mod for classic Red Alert 2 skirmishes with new Neo opponents, four special crate vehicles, and rotating autosaves. Play as Catalunya with the Caganer, Spain with the Teruel, or China with the Chinese Spy."], "catalunya-edition": ["Catalunya", "Edition", "Play as Catalunya in Red Alert 2. Lay an ambush on land or at sea with the Caganer, Catalunya’s special unit. Includes Catalan-themed menus and Spain as a playable country."], "ai": ["Ra2 NEO", "AI", "Add three new skirmish opponents alongside Classic: Neo Easy, Neo Medium and Neo Brutal. Get ready to defend more than one front, even in a 1v1."], "crates": ["Crate", "Rewards", "Four familiar vehicles in your skirmish crates: the Magnetron, Gattling Tank, Chaos Drone and Mastermind."], "multiplayer": ["Ra2 NEO", "Multiplayer", "Team up against Neo over LAN. In private development."], "catalunya": ["Catalunya", "", "Take the Caganer into a skirmish with the original menus."]}, "starts": {"full": {"appearance": "full", "features": ["catalunya", "spain", "ai", "crates", "china", "autosave"], "presentation": "stock"}, "catalunya-edition": {"appearance": "catalan", "features": ["catalunya", "spain"], "presentation": "catalan"}, "ai": {"appearance": "neo", "features": ["ai"], "presentation": "stock"}, "crates": {"appearance": "crate", "features": ["crates"], "presentation": "stock"}, "catalunya": {"appearance": "catalan", "features": ["catalunya"], "presentation": "stock"}, "spain": {"appearance": "catalan", "features": ["spain"], "presentation": "stock"}, "china": {"appearance": "full", "features": ["china"], "presentation": "stock"}, "autosave": {"appearance": "full", "features": ["autosave"], "presentation": "stock"}, "custom": {"appearance": "full", "features": [], "presentation": "stock"}}, "version": "", "menus": {"stock": "Original Red Alert 2", "catalan": "Catalunya Edition"}, "direct": {}, "offline": null}</script>
+</body>
+</html>
