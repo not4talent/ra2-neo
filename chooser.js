@@ -52,7 +52,8 @@ function updateReceipt() {
   const key = selection.features.join(",") + "|" + selection.presentation;
   const file = data.direct[key];
   if (!file) {
-    receipt.replaceChildren(title, features, presentation, element("p", "Download unavailable for this selection", "availability"));
+    const status = data.pages_preview ? "Public downloads are pending." : "Download unavailable for this selection";
+    receipt.replaceChildren(title, features, presentation, element("p", status, "availability"));
     return;
   }
 
