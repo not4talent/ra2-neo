@@ -19,6 +19,7 @@ const themeNames = data.menus;
 const editionName = document.getElementById("edition-name");
 const editionAccent = document.getElementById("edition-accent");
 const editionIntro = document.getElementById("edition-intro");
+data.starts.full.presentation = "catalan";
 let activePack;
 let featureTrigger;
 
@@ -52,12 +53,16 @@ function updateReceipt() {
   const key = selection.features.join(",") + "|" + selection.presentation;
   const file = data.direct[key];
   if (!file) {
-    const status = data.pages_preview ? "Public downloads are pending." : "Download unavailable for this selection";
+    const status = selection.features.length === 6 ? "The original-menu Full Pack is paused after a Windows Defender alert. Choose Catalunya Edition under Menus for all six features." : data.pages_preview ? "Public downloads are pending." : "This combination is still being checked. Choose a standalone pack to download it.";
     receipt.replaceChildren(title, features, presentation, element("p", status, "availability"));
     return;
   }
 
   const action = element("a", file.named ? "Download " + file.title : "Download my pack", "button primary");
+  if (selection.features.length === 6) {
+    action.textContent = "Download Full Pack · Catalunya menu";
+    presentation.textContent = "All six features · Catalunya Edition menu";
+  }
   action.href = file.url;
   if (data.private_test) action.download = "";
   const version = element("p", data.version + " · " + file.size, "file-meta");
