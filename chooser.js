@@ -150,7 +150,15 @@ function followFragment({ initial = false } = {}) {
   }
 }
 
-form.addEventListener("change", updateReceipt);
+function saveSelection() {
+  if (activePack && activePack !== "multiplayer") {
+    history.replaceState({ pack: activePack, selection: readSelection() }, "");
+  }
+}
+form.addEventListener("change", () => {
+  updateReceipt();
+  saveSelection();
+});
 form.addEventListener("submit", event => event.preventDefault());
 document.querySelectorAll(".trailer-language").forEach(controls => {
   const player = document.getElementById(controls.dataset.player);
@@ -191,9 +199,7 @@ document.addEventListener("click", event => {
     featurePreview.focus();
     return;
   }
-  if (activePack && activePack !== "multiplayer") {
-    history.replaceState({ pack: activePack, selection: readSelection() }, "");
-  }
+  saveSelection();
   history.pushState(null, "", link.hash);
   showPack(link.dataset.preset);
   if (!link.classList.contains("preset")) {
