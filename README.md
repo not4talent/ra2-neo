@@ -1,6 +1,6 @@
 EA has not endorsed and does not support this product.
 
-# Ra2 NEO · Voices by elevenlabs.io
+# Ra2 NEO
 
 [Choose and download your solo pack](https://not4talent.github.io/ra2-neo/)
 
