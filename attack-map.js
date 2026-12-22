@@ -14,6 +14,7 @@
   const enabled = new Set([filters.dataset.defaultHouse]);
   const houseInputs = new Map();
   const orderButtons = new Map();
+  const fleets = new Set(battle.orders.filter(o => o.category === "Fleet").map(o => o.id));
   let selected = null;
 
   const time = seconds => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
@@ -55,7 +56,7 @@
       node("span", time(order.time), "order-time"),
       node("span", displayName(order.house), "order-house"),
       trace,
-      node("strong", order.title, "order-title"),
+      node("strong", order.category === "Major offensive" ? "Major offensive · Kirov wing" : order.title, "order-title"),
       node("span", order.mix.join(" · "), "order-mix")
     );
     button.addEventListener("click", () => {
@@ -93,46 +94,92 @@
     });
   }
 
-  function drawRoute(route, active, highlight) {
+  function marker(point, colour, radius) {
+    ctx.beginPath();
+    ctx.arc(...point, radius, 0, Math.PI * 2);
+    ctx.fillStyle = colour;
+    ctx.fill();
+    ctx.strokeStyle = "#101520";
+    ctx.lineWidth = 5;
+    ctx.stroke();
+  }
+
+  function drawRoute(route, active) {
     const start = route.points[0];
     const end = route.points.at(-1);
-    const prior = route.points.at(-2);
-    if (!start || !prior) return;
+    if (!start) return;
+    const prior = route.points.findLast(p => p[0] !== end[0] || p[1] !== end[1]);
 
     ctx.save();
     ctx.strokeStyle = ctx.fillStyle = battle.houses[route.house].colour;
-    ctx.globalAlpha = active ? 1 : highlight ? 0.045 : 0.38;
-    ctx.lineWidth = active ? 7 : 2;
+    const ship = route.kind === "ship";
+    ctx.globalAlpha = active ? 1 : ship ? 0.78 : 0.38;
+    if (route.kind === "plane") {
+      for (const point of route.points) marker(point, battle.houses[route.house].colour, active ? 14 : 6);
+      ctx.restore();
+      return;
+    }
+    if (!prior || route.kind === "plan") {
+      marker(start, ctx.fillStyle, active ? 16 : 6);
+      if (prior) marker(end, "#fff", active ? 14 : 6);
+      ctx.restore();
+      return;
+    }
+    ctx.lineWidth = ship ? (active ? 9 : 5) : (active ? 7 : 2);
+    ctx.lineCap = ship ? "round" : "butt";
     ctx.lineJoin = "round";
     if (route.kind === "boat") ctx.setLineDash([12, 8]);
+    if (route.kind === "route" && fleets.has(route.order)) ctx.setLineDash([22, 16]);
     if (route.kind === "chrono") ctx.setLineDash([3, 10]);
+    if (route.kind === "kirov") ctx.setLineDash([24, 10]);
     ctx.beginPath();
     ctx.moveTo(...start);
     for (const point of route.points.slice(1)) ctx.lineTo(...point);
+    if (active && ship) {
+      ctx.save();
+      ctx.strokeStyle = "#141823";
+      const outline = 4;
+      ctx.lineWidth += 2 * outline;
+      ctx.stroke();
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth -= outline;
+      ctx.stroke();
+      ctx.restore();
+    }
     ctx.stroke();
 
     if (end[0] !== prior[0] || end[1] !== prior[1]) {
       const angle = Math.atan2(end[1] - prior[1], end[0] - prior[0]);
-      const size = active ? 21 : 12;
+      const size = active ? (ship ? 37 : 21) : 12;
+      ctx.setLineDash([]);
       ctx.beginPath();
       ctx.moveTo(...end);
       for (const side of [-0.5, 0.5]) {
         ctx.lineTo(end[0] - size * Math.cos(angle + side), end[1] - size * Math.sin(angle + side));
       }
+      ctx.closePath();
+      if (active && ship) {
+        ctx.strokeStyle = "#141823";
+        ctx.lineWidth = 7;
+        ctx.stroke();
+      }
       ctx.fill();
     }
+    if (active && ship) marker(start, "#fff", 14);
     ctx.restore();
   }
 
-  function drawPoint(event, active, highlight) {
+  function drawPoint(event, active) {
     const [x, y] = event.point;
     const size = active ? 10 : 6;
     ctx.save();
-    ctx.globalAlpha = active ? 1 : highlight ? 0.06 : 0.62;
+    ctx.globalAlpha = active ? 1 : 0.62;
     ctx.fillStyle = ctx.strokeStyle = battle.houses[event.house].colour;
     ctx.lineWidth = 3;
     ctx.beginPath();
-    if (event.kind === "landed") {
+    if (event.kind === "arrival") {
+      marker(event.point, "#fff", active ? 12 : 6);
+    } else if (event.kind === "landed") {
       ctx.arc(x, y, size, 0, 2 * Math.PI);
       ctx.fill();
     } else if (event.kind === "beach") {
@@ -147,15 +194,11 @@
     ctx.restore();
   }
 
-  function draw() {
+  function draw(visibleRoutes, visiblePoints) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const visibleRoutes = battle.routes.filter(shown);
-    const visiblePoints = battle.points.filter(shown);
     const linked = event => selected && event.order === selected.id;
-    const highlight = visibleRoutes.some(linked) || visiblePoints.some(linked);
-    for (const route of visibleRoutes.filter(route => !linked(route))) drawRoute(route, false, highlight);
-    for (const route of visibleRoutes.filter(linked)) drawRoute(route, true, highlight);
-    for (const event of visiblePoints) drawPoint(event, linked(event), highlight);
+    for (const route of visibleRoutes) if (!selected || linked(route)) drawRoute(route, !!selected);
+    for (const event of visiblePoints) if (!selected || linked(event)) drawPoint(event, !!selected);
 
     const [x, y] = battle.base;
     ctx.save();
@@ -170,10 +213,29 @@
     ctx.closePath();
     ctx.stroke();
     ctx.fill();
-    ctx.font = "600 28px Segoe UI, sans-serif";
-    ctx.lineWidth = 6;
-    ctx.strokeText("Player base", x + 17, y - 13);
-    ctx.fillText("Player base", x + 17, y - 13);
+    // Keep the label readable when the map shrinks to phone width.
+    const size = canvas.clientWidth ? Math.max(28, 12 * canvas.width / canvas.clientWidth) : 28;
+    ctx.font = `600 ${size}px Segoe UI, sans-serif`;
+    ctx.lineWidth = size * 0.21;
+    const labelX = x + Math.max(17, size * 0.43);
+    ctx.strokeText("Player base", labelX, y - 13);
+    ctx.fillText("Player base", labelX, y - 13);
+    const flight = visibleRoutes.find(route => linked(route) && route.kind === "kirov");
+    if (flight) {
+      const [sx, sy] = flight.points[0];
+      const [ex, ey] = flight.points.at(-1);
+      ctx.font = "700 36px Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      ctx.lineWidth = 9;
+      for (const [label, px, py] of [[`${selected.members} departed`, sx, sy + 55],
+                                    [`${selected.striking} at strike`, ex + (ex > sx ? 162 : -162), ey - 42]]) {
+        const margin = ctx.measureText(label).width / 2 + 8;
+        const tx = Math.max(margin, Math.min(canvas.width - margin, px));
+        const ty = Math.max(40, Math.min(canvas.height - 14, py));
+        ctx.strokeText(label, tx, ty);
+        ctx.fillText(label, tx, ty);
+      }
+    }
     ctx.restore();
   }
 
@@ -183,13 +245,26 @@
     clock.value = cutoff;
     slider.setAttribute("aria-valuetext", cutoff);
     let visible = 0;
-    const linkedOrders = new Set([...battle.routes, ...battle.points].filter(shown).map(event => event.order));
+    const routes = battle.routes.filter(shown).map(r => r.times
+      ? {...r, points: r.points.filter((_, i) => r.times[i] <= slider.value)} : r);
+    const sampled = new Map(routes.filter(r => r.times || r.kind === "kirov").map(r => [r.order, r]));
+    const visibleRoutes = routes.filter(r => !["route","plan"].includes(r.kind) || !sampled.has(r.order));
+    const visiblePoints = battle.points.filter(shown);
+    const linkedOrders = new Set([...visibleRoutes, ...visiblePoints].map(event => event.order));
+    const plans = new Set(visibleRoutes.filter(r => fleets.has(r.order)).map(r => r.order));
     for (const order of battle.orders) {
       const { item, button, trace } = orderButtons.get(order.id);
       item.hidden = !shown(order);
       if (!item.hidden) visible++;
       button.setAttribute("aria-pressed", String(selected === order));
-      trace.textContent = linkedOrders.has(order.id) ? "Map trace" : "Order only";
+      const track = sampled.get(order.id);
+      trace.textContent = track?.kind === "ship" ? (track.points.length > 1 ? "Ship track" : "Ship sighted")
+        : track?.kind === "plane" ? "Plane sighted"
+        : plans.has(order.id) ? "Fleet plan"
+        : order.strike <= Number(slider.value) ? `${order.striking} at strike`
+        : order.members && order.launch <= Number(slider.value) ? `${order.members} left`
+        : linkedOrders.has(order.id) ? (order.title.startsWith("Kirov") ? "Planned route" : "Map trace")
+        : order.launch !== null && order.launch <= Number(slider.value) ? "Departed" : "Order only";
     }
     for (const example of examples) {
       example.setAttribute("aria-pressed", String(selected?.id === Number(example.dataset.battleExample)));
@@ -206,13 +281,32 @@
         node("span", [selected.category, selected.approach, departure].filter(Boolean).join(" · ")),
         node("span", selected.mix.join(" · "))
       );
-      if (!linked) selection.append(node("span", "No map trace linked to this order by the selected time."));
+      const track = sampled.get(selected.id);
+      if (track?.kind === "ship") {
+        const samples = visibleRoutes.filter(r => r.kind === "ship" && r.order === selected.id)
+          .flatMap(r => r.times.slice(0, r.points.length));
+        const n = samples.length;
+        const arrived = visiblePoints.some(p => p.order === selected.id && p.kind === "arrival");
+        selection.append(node("strong", `${n} ship position${n === 1 ? "" : "s"} · ${time(Math.min(...samples))} – ${time(Math.max(...samples))} · ${arrived ? "Arrival recorded" : "Last sighting"}`));
+      } else if (track?.kind === "plane") {
+        selection.append(node("span", "Aircraft sightings only. The log does not confirm a strike."));
+      } else if (plans.has(selected.id)) {
+        const endpoints = visibleRoutes.some(r => r.order === selected.id && r.kind === "plan");
+        selection.append(node("span", endpoints ? "Planned start and destination only." : "Dashed line shows planned waypoints. No ship track recorded by this time."));
+      } else if (selected.members && selected.launch <= Number(slider.value)) {
+        const strike = selected.strike <= Number(slider.value)
+          ? `${selected.striking} alive at strike · ${time(selected.strike)}` : "No strike recorded yet";
+        selection.append(node("strong", `${selected.members} departed → ${strike}`));
+      } else if (!linked) selection.append(node("span", "No map trace linked to this order by the selected time."));
     } else {
       selection.textContent = visible ? "Select an order to highlight its recorded map traces." : "No orders match the selected opponents and time.";
     }
-    draw();
+    draw(visibleRoutes, visiblePoints);
   }
 
   slider.addEventListener("input", render);
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => { if (canvas.clientWidth) render(); }).observe(canvas);
+  }
   render();
 }

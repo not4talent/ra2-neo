@@ -19,7 +19,6 @@ const themeNames = data.menus;
 const editionName = document.getElementById("edition-name");
 const editionAccent = document.getElementById("edition-accent");
 const editionIntro = document.getElementById("edition-intro");
-data.starts.full.presentation = "catalan";
 let activePack;
 let featureTrigger;
 
@@ -53,25 +52,38 @@ function updateReceipt() {
   const key = selection.features.join(",") + "|" + selection.presentation;
   const file = data.direct[key];
   if (!file) {
-    const status = selection.features.length === 6 ? "The original-menu Full Pack is paused after a Windows Defender alert. Choose Catalunya Edition under Menus for all six features." : data.pages_preview ? "Public downloads are pending." : "This combination is still being checked. Choose a standalone pack to download it.";
+    if (key === data.withdrawn) {
+      const note = element("p", "The original-menu Full Pack was withdrawn after a Microsoft Defender alert. All six features are available with the Catalunya menu.", "availability");
+      const switchMenu = element("button", "Use Catalunya menu", "button primary");
+      switchMenu.type = "button";
+      switchMenu.addEventListener("click", () => {
+        menu.value = "catalan";
+        updateReceipt();
+        receipt.querySelector("a")?.focus();
+      });
+      receipt.replaceChildren(title, features, presentation, note, switchMenu);
+      return;
+    }
+    const status = data.pages_preview ? "Public downloads are pending." : "Download unavailable for this selection";
     receipt.replaceChildren(title, features, presentation, element("p", status, "availability"));
     return;
   }
 
   const action = element("a", file.named ? "Download " + file.title : "Download my pack", "button primary");
-  if (selection.features.length === 6) {
-    action.textContent = "Download Full Pack · Catalunya menu";
-    presentation.textContent = "All six features · Catalunya Edition menu";
-  }
   action.href = file.url;
   if (data.private_test) action.download = "";
+  if (selection.features.length === data.order.length) {
+    action.textContent = "Download Full Pack";
+    presentation.textContent = "Menu style · " + themeNames[selection.presentation];
+  }
   const version = element("p", data.version + " · " + file.size, "file-meta");
   const requires = element("p", "Requires " + file.requires.join(" · "), "file-meta");
-  const tested = element("p", "Tested on " + file.tested.join(" · "), "file-meta");
+  const tested = element("details", "", "checksum");
+  tested.append(element("summary", "What we tested"), element("p", file.tested.join(" · "), "file-meta"));
   const checksum = element("details", "", "checksum");
   checksum.append(element("summary", "File checksum"), element("code", "SHA-256 " + file.sha256));
   const steps = element("p", "Extract All, then open Setup.exe. Your features and menu are already selected.", "install-hint");
-  receipt.replaceChildren(title, features, presentation, requires, tested, action, version, steps, checksum);
+  receipt.replaceChildren(title, features, presentation, requires, action, version, steps, tested, checksum);
 }
 
 function showPack(key) {
@@ -83,6 +95,7 @@ function showPack(key) {
   featurePreview.hidden = true;
   workspace.hidden = multiplayer;
   multiplayerView.hidden = !multiplayer;
+  if (!multiplayer) multiplayerView.querySelectorAll("video").forEach(video => video.pause());
   const appearance = multiplayer ? "neo" : preset.appearance;
   workspace.dataset.appearance = appearance;
   document.body.dataset.theme = appearance;
@@ -90,6 +103,10 @@ function showPack(key) {
   editionName.textContent = name;
   editionAccent.textContent = accent;
   editionIntro.textContent = intro;
+  if (key === "full") {
+    const split = intro.indexOf(". ") + 1;
+    editionIntro.replaceChildren(element("strong", intro.slice(0, split)), intro.slice(split));
+  }
   for (const story of stories) {
     story.hidden = story.dataset.pack !== key;
     if (story.hidden) story.querySelectorAll("video").forEach(video => video.pause());
@@ -163,7 +180,10 @@ document.addEventListener("click", event => {
     const key = link.dataset.featureInfo;
     featureTrigger = link;
     featurePreview.querySelector("h3").textContent = data.names[key];
-    featurePreview.querySelector("p").textContent = data.summaries[key];
+    const intro = featurePreview.querySelector("p");
+    intro.textContent = data.summaries[key];
+    const icon = document.querySelector("#info-" + key + " > summary img");
+    if (icon) intro.prepend(icon.cloneNode(true));
     const more = featurePreview.querySelector(".feature-preview-more");
     const copy = document.getElementById(`info-${key}`).querySelector(".feature-copy").cloneNode(true);
     copy.querySelector(".feature-actions").remove();
