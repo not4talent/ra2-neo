@@ -14,7 +14,6 @@ const battleReport = document.getElementById("attack-map");
 const boxes = [...form.querySelectorAll('input[name="feature"]')];
 const stories = [...workspace.querySelectorAll(".pack-story")];
 const choices = [...document.querySelectorAll(".preset-nav [data-preset]")];
-const sessions = new Map();
 const themeNames = data.menus;
 const editionName = document.getElementById("edition-name");
 const editionAccent = document.getElementById("edition-accent");
@@ -41,7 +40,6 @@ function updateReceipt() {
   const selection = readSelection();
   featuresSection.hidden = featuresLink.hidden = selection.features.length === 0;
   for (const detail of featureDetails) detail.hidden = !selection.features.includes(detail.id.slice(5));
-  sessions.set(activePack, selection);
   const title = element("h3", "What you’ll install");
   if (selection.features.length === 0) {
     receipt.replaceChildren(title, element("p", "Choose at least one feature.", "availability"));
@@ -86,7 +84,7 @@ function updateReceipt() {
   receipt.replaceChildren(title, features, presentation, requires, action, version, steps, tested, checksum);
 }
 
-function showPack(key) {
+function showPack(key, saved = null) {
   const preset = data.starts[key];
   const multiplayer = key === "multiplayer";
   if (!preset && !multiplayer) return;
@@ -119,7 +117,7 @@ function showPack(key) {
     featuresSection.hidden = featuresLink.hidden = true;
     return;
   }
-  const selection = sessions.get(key) || preset;
+  const selection = saved || preset;
   for (const box of boxes) box.checked = selection.features.includes(box.value);
   menu.value = selection.presentation;
   updateReceipt();
@@ -193,7 +191,9 @@ document.addEventListener("click", event => {
     featurePreview.focus();
     return;
   }
-  if (link.hasAttribute("data-reset")) sessions.delete(link.dataset.preset);
+  if (activePack && activePack !== "multiplayer") {
+    history.replaceState({ pack: activePack, selection: readSelection() }, "");
+  }
   history.pushState(null, "", link.hash);
   showPack(link.dataset.preset);
   if (!link.classList.contains("preset")) {
@@ -205,5 +205,9 @@ featurePreview.querySelector("button").addEventListener("click", () => {
   featurePreview.hidden = true;
   featureTrigger?.focus();
 });
-window.addEventListener("hashchange", () => followFragment());
+window.addEventListener("popstate", event => {
+  const saved = event.state;
+  if (saved?.pack && saved.selection) showPack(saved.pack, saved.selection);
+  else followFragment();
+});
 followFragment({ initial: true });
