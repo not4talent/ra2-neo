@@ -127,7 +127,7 @@ async function downloadPack(file, action, status) {
     }, 120000);
   } catch {
     if (signal.aborted) return;
-    const fallback = element("a", "download Setup directly");
+    const fallback = element("a", "download the previous Setup (Solo 39, without the landing fix)");
     fallback.href = base.url;
     status.replaceChildren("Couldn’t prepare this ZIP. Retry or ", fallback,
       " and choose your features and menu there. The direct download starts with Full Pack.");
