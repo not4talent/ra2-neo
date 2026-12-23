@@ -40,7 +40,8 @@ function updateReceipt() {
   const selection = readSelection();
   featuresSection.hidden = featuresLink.hidden = selection.features.length === 0;
   for (const detail of featureDetails) detail.hidden = !selection.features.includes(detail.id.slice(5));
-  const title = element("h3", "What you’ll install");
+  cancelPending();
+  const title = element("h3", "Selected in Setup");
   if (selection.features.length === 0) {
     receipt.replaceChildren(title, element("p", "Choose at least one feature.", "availability"));
     return;
@@ -50,38 +51,90 @@ function updateReceipt() {
   const key = selection.features.join(",") + "|" + selection.presentation;
   const file = data.direct[key];
   if (!file) {
-    if (key === data.withdrawn) {
-      const note = element("p", "The original-menu Full Pack was withdrawn after a Microsoft Defender alert. All six features are available with the Catalunya menu.", "availability");
-      const switchMenu = element("button", "Use Catalunya menu", "button primary");
-      switchMenu.type = "button";
-      switchMenu.addEventListener("click", () => {
-        menu.value = "catalan";
-        updateReceipt();
-        receipt.querySelector("a")?.focus();
-      });
-      receipt.replaceChildren(title, features, presentation, note, switchMenu);
-      return;
-    }
-    const status = data.pages_preview ? "Public downloads are pending." : "Download unavailable for this selection";
-    receipt.replaceChildren(title, features, presentation, element("p", status, "availability"));
+    receipt.replaceChildren(title, element("p", "Download unavailable for this selection", "availability"));
     return;
   }
-
-  const action = element("a", file.named ? "Download " + file.title : "Download my pack", "button primary");
-  action.href = file.url;
-  if (data.private_test) action.download = "";
+  const action = element("button", file.named ? "Download " + file.title : "Download my pack", "button primary");
+  action.type = "button";
+  action.style.cursor = "pointer";
+  action.style.fontFamily = "inherit";
+  action.style.border = "0";
   if (selection.features.length === data.order.length) {
     action.textContent = "Download Full Pack";
     presentation.textContent = "Menu style · " + themeNames[selection.presentation];
   }
-  const version = element("p", data.version + " · " + file.size, "file-meta");
+  const version = element("p", data.version + " · " + data.offline.size, "file-meta");
   const requires = element("p", "Requires " + file.requires.join(" · "), "file-meta");
-  const tested = element("details", "", "checksum");
-  tested.append(element("summary", "What we tested"), element("p", file.tested.join(" · "), "file-meta"));
   const checksum = element("details", "", "checksum");
-  checksum.append(element("summary", "File checksum"), element("code", "SHA-256 " + file.sha256));
-  const steps = element("p", "Extract All, then open Setup.exe. Your features and menu are already selected.", "install-hint");
-  receipt.replaceChildren(title, features, presentation, requires, action, version, steps, tested, checksum);
+  checksum.append(element("summary", "File checksum"), element("code", file.name + " · SHA-256 " + file.sha256));
+  const steps = element("p", "Use Extract All in a new folder. Open Setup.exe to keep or change these choices.", "install-hint");
+  const status = element("p", "", "availability");
+  status.hidden = true;
+  action.addEventListener("click", () => downloadPack(file, action, status));
+  receipt.replaceChildren(title, features, presentation, requires, action, status, version, steps, checksum);
+}
+
+let pending;
+function cancelPending() {
+  pending?.abort();
+  pending = null;
+}
+
+async function digest(bytes) {
+  const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  return Array.from(hash, byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function downloadPack(file, action, status) {
+  if (pending) return;
+  const controller = new AbortController();
+  pending = controller;
+  const signal = controller.signal;
+  const base = data.offline;
+  action.disabled = true;
+  status.hidden = false;
+  try {
+    const bytes = new Uint8Array(base.bytes);
+    let offset = 0;
+    for (const part of base.parts) {
+      status.textContent = "Preparing download · " + Math.floor(100 * offset / base.bytes) + "%";
+      const response = await fetch(part.url, {signal, mode: "same-origin", redirect: "error"});
+      if (!response.ok) throw new Error("Missing part");
+      const chunk = new Uint8Array(await response.arrayBuffer());
+      if (chunk.length !== part.bytes) throw new Error("Incomplete part");
+      bytes.set(chunk, offset);
+      offset += chunk.length;
+    }
+    status.textContent = "Verifying Setup…";
+    if (offset !== base.bytes || await digest(bytes) !== base.sha256) throw new Error("Unexpected installer");
+    if (signal.aborted) return;
+    // Keep every original file byte. The new ZIP tail contains Data/Preset.txt
+    // and a central directory prepared by Python's zipfile for this selection.
+    const tail = Uint8Array.from(atob(file.tail), c => c.charCodeAt(0));
+    const output = new Uint8Array(base.directory + tail.length);
+    output.set(bytes.subarray(0, base.directory));
+    output.set(tail, base.directory);
+    if (await digest(output) !== file.sha256) throw new Error("Unexpected preset");
+    if (signal.aborted) return;
+    const link = element("a", "Save " + file.name);
+    link.href = URL.createObjectURL(new Blob([output], {type: "application/zip"}));
+    link.download = file.name;
+    status.replaceChildren("If the download didn’t start, ", link, ".");
+    link.click();
+    setTimeout(() => {
+      URL.revokeObjectURL(link.href);
+      if (status.contains(link)) status.hidden = true;
+    }, 120000);
+  } catch {
+    if (signal.aborted) return;
+    const fallback = element("a", "download Setup directly");
+    fallback.href = base.url;
+    status.replaceChildren("Couldn’t prepare this ZIP. Retry or ", fallback,
+      " and choose your features and menu there. The direct download starts with Full Pack.");
+  } finally {
+    if (pending === controller) pending = null;
+    action.disabled = false;
+  }
 }
 
 function showPack(key, saved = null) {
@@ -114,6 +167,7 @@ function showPack(key, saved = null) {
     else choice.removeAttribute("aria-current");
   }
   if (multiplayer) {
+    cancelPending();
     featuresSection.hidden = featuresLink.hidden = true;
     return;
   }
