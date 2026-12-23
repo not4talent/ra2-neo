@@ -185,10 +185,10 @@ function followFragment({ initial = false } = {}) {
     if (!initial) battleReport.focus({ preventScroll: true });
     return;
   }
-  const aliases = { caganer: "catalunya-edition", catalunya: "catalunya-edition", "catalunya-only": "catalunya" };
+  const aliases = { "full-catalunya": "full", caganer: "catalunya-edition", catalunya: "catalunya-edition", "catalunya-only": "catalunya" };
   const pack = Object.hasOwn(aliases, fragment) ? aliases[fragment] : fragment;
   if (pack === "multiplayer" || Object.hasOwn(data.starts, pack)) {
-    showPack(pack);
+    showPack(pack, fragment === "full-catalunya" ? { ...data.starts.full, presentation: "catalan" } : null);
     window.scrollTo(0, 0);
     if (!initial) document.getElementById("downloads").focus({ preventScroll: true });
     return;
