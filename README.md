@@ -4,7 +4,7 @@ EA has not endorsed and does not support this product.
 
 [Choose and download your solo pack](https://not4talent.github.io/ra2-neo/)
 
-Ra2 NEO is an unofficial skirmish mod for Red Alert 2. Play against three new Neo opponents alongside the Classic AI, try Catalunya, Spain or China, or add crate rewards and rotating autosaves. The website preselects your features and menu in Setup. Every download includes all 126 solo combinations. You can also [download Setup directly](https://github.com/not4talent/ra2-neo/releases/download/v2026.12.23-solo.2/Ra2-NEO-Base-Setup.zip) to start with Full Pack and the original menus.
+Ra2 NEO is an unofficial skirmish mod for Red Alert 2. Play against three new Neo opponents alongside the Classic AI, try Catalunya, Spain or China, or add crate rewards and rotating autosaves. The website preselects your features and menu in Setup. Every download includes all 126 solo combinations. You can also [download Setup directly](https://github.com/not4talent/ra2-neo/releases/download/v2026.12.23-solo.3/Ra2-NEO-Base-Setup.zip) to start with Full Pack and the original menus.
 
 You need your own English Red Alert 2 on Windows (Steam build 15918130 or supported classic 1.006), .NET Framework 4.8 and 450 MB of free space. All six features work with the base game, including Spain and crate rewards.
 
@@ -18,4 +18,4 @@ Before switching packs, updating or verifying game files, close the game and sel
 
 [Report a problem](https://github.com/not4talent/ra2-neo/issues) with your pack name, game edition and steps to reproduce it. Leave out personal information and local file paths.
 
-The [matching solo source](https://github.com/not4talent/ra2-neo/releases/download/v2026.12.23-solo.2/Ra2-NEO-Base-Source.zip) includes the GPLv3 code and build scripts. The game, branding and media have separate rights. See LICENSE.txt in the download for EA and Westwood Studios credits for vehicle art, effects and audio.
+The [matching solo source](https://github.com/not4talent/ra2-neo/releases/download/v2026.12.23-solo.3/Ra2-NEO-Base-Source.zip) includes the GPLv3 code and build scripts. The game, branding and media have separate rights. See LICENSE.txt in the download for EA and Westwood Studios credits for vehicle art, effects and audio.
