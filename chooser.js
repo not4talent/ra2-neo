@@ -143,6 +143,7 @@ function showPack(key, saved = null) {
   if (!preset && !multiplayer) return;
   activePack = key;
   if (battleReport) battleReport.hidden = key !== "ai";
+  featurePreview.querySelector(".showcase")?.remove();
   featurePreview.hidden = true;
   workspace.hidden = multiplayer;
   multiplayerView.hidden = !multiplayer;
@@ -214,8 +215,8 @@ form.addEventListener("change", () => {
   saveSelection();
 });
 form.addEventListener("submit", event => event.preventDefault());
-document.querySelectorAll(".trailer-language").forEach(controls => {
-  const player = document.getElementById(controls.dataset.player);
+function bindLanguage(controls) {
+  const player = controls.closest(".showcase")?.querySelector("video") || document.getElementById(controls.dataset.player);
   const buttons = [...controls.querySelectorAll("button")];
   let resumeAt = 0;
   player.addEventListener("loadedmetadata", () => {
@@ -226,12 +227,28 @@ document.querySelectorAll(".trailer-language").forEach(controls => {
     const button = event.target.closest("button[data-trailer-source]");
     if (!button || button.getAttribute("aria-pressed") === "true") return;
     for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
-    if (player.readyState > 0) resumeAt = player.currentTime;
+    if (controls.dataset.player && player.readyState > 0) resumeAt = player.currentTime;
     player.pause();
     player.src = button.dataset.trailerSource;
     player.load();
   });
-});
+ }
+document.querySelectorAll(".trailer-language").forEach(bindLanguage);
+function insertShowcase(key, intro) {
+  featurePreview.querySelector(".showcase")?.remove();
+  const source = stories.find(story => story.dataset.pack === key)?.querySelector(".showcase");
+  if (!source || !source.closest(".pack-story").hidden) return;
+  const clip = source.cloneNode(true);
+  intro.after(clip);
+  clip.querySelectorAll(".trailer-language").forEach(bindLanguage);
+}
+document.addEventListener("play", event => {
+  if (event.target instanceof HTMLVideoElement) {
+    document.querySelectorAll("video").forEach(video => {
+      if (video !== event.target && !video.paused) video.pause();
+    });
+  }
+}, true);
 document.addEventListener("click", event => {
   const link = event.target.closest("a[data-preset], a[data-feature-info]");
   if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -242,6 +259,7 @@ document.addEventListener("click", event => {
     featurePreview.querySelector("h3").textContent = data.names[key];
     const intro = featurePreview.querySelector("p");
     intro.textContent = data.summaries[key];
+    insertShowcase(key, intro);
     const icon = document.querySelector("#info-" + key + " > summary img");
     if (icon) intro.prepend(icon.cloneNode(true));
     const more = featurePreview.querySelector(".feature-preview-more");
@@ -262,6 +280,7 @@ document.addEventListener("click", event => {
   }
 });
 featurePreview.querySelector("button").addEventListener("click", () => {
+  featurePreview.querySelector(".showcase")?.remove();
   featurePreview.hidden = true;
   featureTrigger?.focus();
 });

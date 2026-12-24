@@ -347,3 +347,45 @@ footer { margin-top: 37px; border-top: 1px solid var(--line); color: var(--muted
   .preset-nav .multiplayer { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
   .preset-nav .multiplayer span { display: flex; gap: 8px; align-items: center; }
 }
+
+/* Global Domination comparison */
+.duel { margin: 18px 0; padding: 14px; border: 1px solid var(--option-line); background: var(--panel-deep); }
+.duel-kicker { margin: 0; color: var(--accent); font: 700 .74rem/1.4 var(--title); letter-spacing: .07em; text-transform: uppercase; }
+.duel h3 { font: 700 1.24rem/1.2 var(--title); margin: 5px 0 13px; }
+.duel-maps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.duel-card { min-width: 0; margin: 0; border: 1px solid var(--line); background: var(--panel); }
+.duel-card.neo { border-color: var(--accent); }
+.duel-card figcaption { padding: 8px 9px; display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 2px 6px; color: var(--ink); }
+.duel-card figcaption strong { font: 700 1rem var(--title); }
+.duel-card.neo strong { color: var(--accent); }
+.duel-card figcaption span { font-size: .76rem; color: var(--muted); }
+.duel-card p { margin: 0; padding: 8px 9px; font-size: .82rem; line-height: 1.4; }
+.duel-link { display: inline-block; margin: 12px 0 5px; font-weight: 700; font-size: .9rem; color: var(--accent); }
+.duel-note { font-size: .76rem; color: var(--muted); margin: 0; }
+.duel-switch { display: flex; padding: 4px; gap: 4px; background: #0b111c; border: 1px solid #748fae; border-radius: 6px; }
+.duel-switch button { background: #202c3e; border: 1px solid #435874; border-radius: 3px; color: #f1f6ff; padding: 10px 23px; min-height: 46px; font: 700 1.02rem var(--title); cursor: pointer; }
+.duel-switch button:hover { border-color: white; }
+.duel-switch button[aria-pressed="true"] { background: #badbff; border-color: #badbff; color: #0e213a; }
+.duel-switch button[data-match="vanilla"][aria-pressed="true"] { background: #ffd39a; border-color: #ffd39a; color: #301d07; }
+#match-length { background: var(--panel-raised); min-height: 36px; font-family: inherit; }
+#match-length:hover { border-color: var(--action); }
+.battle-order[aria-pressed="true"] { background: #374f6c; }
+@media (max-width: 600px) {
+  .duel { padding: 10px; }
+  .duel-switch { width: 100%; }
+  .duel-switch button { flex: 1; padding-inline: 5px; }
+  .duel-maps { grid-template-columns: minmax(0, 1fr); }
+}
+
+.duel-summary { display: grid; flex: 1 1 340px; font-size: .91rem; }
+.duel-summary p { grid-area: 1 / 1; align-self: center; margin: 0; }
+.duel-summary p[aria-hidden="true"] { visibility: hidden; }
+.battle-toolbar { align-items: center; }
+.duel-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; padding: 10px 12px 3px; justify-content: space-between; }
+.duel-tools .battle-filter { margin-top: 3px; }
+.battle-figure .battle-examples { border-inline: none; }
+#vanilla-tools { --house: #ff766c; }
+#flight-key { font-size: .83rem; color: var(--muted); }
+.battle-log { align-self: stretch; }
+.battle-orders { max-height: 465px; }
+@media (max-width: 800px) { .battle-orders { max-height: 330px; } }
