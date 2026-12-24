@@ -129,7 +129,7 @@ h3 { margin: 0; font-size: 1.2rem; }
 .story-media:has(> :nth-child(2)) { grid-template-columns: 1.35fr 1fr; }
 .capture-trailer { grid-column: 1 / -1; }
 .capture-catalunya-edition .capture-frame { aspect-ratio: 4 / 3; }
-.trailer-language { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 12px; margin-bottom: 6px; color: var(--muted); font-size: .82rem; }
+.trailer-language { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px; margin-bottom: 6px; color: var(--muted); font-size: .82rem; }
 .trailer-language button { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; font: inherit; color: var(--ink); background: var(--panel-deep); padding: 5px 8px; border: 1px solid var(--line); cursor: pointer; }
 .trailer-language button[aria-pressed="true"] { border-color: var(--option-line); background: var(--option-fill); }
 .trailer-flag { display: inline-block; flex: 0 0 26px; width: 26px; height: 17px; }
@@ -387,3 +387,9 @@ footer { margin-top: 37px; border-top: 1px solid var(--line); color: var(--muted
 .battle-log { align-self: stretch; }
 .battle-orders { max-height: 465px; }
 @media (max-width: 800px) { .battle-orders { max-height: 330px; } }
+
+.feature-presentation { display: grid; gap: 0 24px; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
+.feature-presentation .showcase { margin-bottom: 16px; }
+@media (max-width: 800px) {
+  .feature-presentation { grid-template-columns: minmax(0, 1fr); }
+}

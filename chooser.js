@@ -39,7 +39,10 @@ function readSelection() {
 function updateReceipt() {
   const selection = readSelection();
   featuresSection.hidden = featuresLink.hidden = selection.features.length === 0;
-  for (const detail of featureDetails) detail.hidden = !selection.features.includes(detail.id.slice(5));
+  for (const detail of featureDetails) {
+    detail.hidden = !selection.features.includes(detail.id.slice(5));
+    if (detail.hidden) detail.querySelector("video")?.pause();
+  }
   cancelPending();
   const title = element("h3", "Selected in Setup");
   if (selection.features.length === 0) {
@@ -63,7 +66,7 @@ function updateReceipt() {
     action.textContent = "Download Full Pack";
     presentation.textContent = "Menu style · " + themeNames[selection.presentation];
   }
-  const version = element("p", data.version + " · " + data.offline.size, "file-meta");
+  const version = element("p", "Ra2 NEO - installer", "file-meta");
   const requires = element("p", "Requires " + file.requires.join(" · "), "file-meta");
   const checksum = element("details", "", "checksum");
   checksum.append(element("summary", "File checksum"), element("code", file.name + " · SHA-256 " + file.sha256));
@@ -127,7 +130,7 @@ async function downloadPack(file, action, status) {
     }, 120000);
   } catch {
     if (signal.aborted) return;
-    const fallback = element("a", "download the previous Setup (Solo 39, without the landing fix)");
+    const fallback = element("a", "download the offline installer (older build without the transport landing fix)");
     fallback.href = base.url;
     status.replaceChildren("Couldn’t prepare this ZIP. Retry or ", fallback,
       " and choose your features and menu there. The direct download starts with Full Pack.");
@@ -234,13 +237,44 @@ function bindLanguage(controls) {
   });
  }
 document.querySelectorAll(".trailer-language").forEach(bindLanguage);
+function presentationFor(key) {
+  const story = stories.find(item => item.dataset.pack === key);
+  return story?.querySelector(".showcase") || story?.querySelector(".capture-neo");
+}
+function copyPresentation(source) {
+  const clip = source.cloneNode(true);
+  clip.className = "capture showcase";
+  clip.removeAttribute("tabindex");
+  clip.removeAttribute("id");
+  clip.querySelectorAll("[id]").forEach(item => item.removeAttribute("id"));
+  const player = clip.querySelector("video");
+  if (player.hasAttribute("aria-labelledby")) {
+    player.removeAttribute("aria-labelledby");
+    player.setAttribute("aria-label", clip.querySelector("figcaption strong").textContent);
+  }
+  const buttons = clip.querySelectorAll("[data-trailer-source]");
+  if (buttons.length) {
+    player.src = buttons[0].dataset.trailerSource;
+    buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === 0)));
+    clip.querySelectorAll(".trailer-language").forEach(bindLanguage);
+  }
+  return clip;
+}
+for (const detail of featureDetails) {
+  const source = presentationFor(detail.id.slice(5));
+  if (!source) continue;
+  const copy = detail.querySelector(".feature-copy");
+  const row = element("div", "", "feature-presentation");
+  copy.before(row);
+  row.append(copy, copyPresentation(source));
+  detail.addEventListener("toggle", () => {
+    if (!detail.open) row.querySelector("video").pause();
+  });
+}
 function insertShowcase(key, intro) {
   featurePreview.querySelector(".showcase")?.remove();
-  const source = stories.find(story => story.dataset.pack === key)?.querySelector(".showcase");
-  if (!source || !source.closest(".pack-story").hidden) return;
-  const clip = source.cloneNode(true);
-  intro.after(clip);
-  clip.querySelectorAll(".trailer-language").forEach(bindLanguage);
+  const source = presentationFor(key);
+  if (source?.closest(".pack-story").hidden) intro.after(copyPresentation(source));
 }
 document.addEventListener("play", event => {
   if (event.target instanceof HTMLVideoElement) {
