@@ -15,6 +15,7 @@
       points: track.map(([, x, y]) => [x, y]), times: track.map(([t]) => t)
     })))
   };
+  const comparisonEnd = Math.min(neo.end, vanilla.end);
   let battle = neo;
   const switches = [...document.querySelectorAll("[data-match]")];
   const list = document.getElementById("battle-orders");
@@ -42,7 +43,7 @@
   }
 
   slider.max = battle.end;
-  slider.value = battle.end;
+  slider.value = comparisonEnd;
   for (const [house, opponent] of Object.entries(battle.houses)) {
     const label = node("label", "", "battle-filter");
     label.style.setProperty("--house", opponent.colour);
@@ -273,15 +274,15 @@
   for (const [key, match] of Object.entries({neo, vanilla})) {
     const preview = document.getElementById("duel-" + key);
     const paint = painter(preview);
-    const red = e => e.house === 3 && e.time <= match.end;
-    const {visibleRoutes, visiblePoints} = traces(match, red, match.end);
+    const red = e => e.house === 3 && e.time <= comparisonEnd;
+    const {visibleRoutes, visiblePoints} = traces(match, red, comparisonEnd);
     const refresh = () => paint(visibleRoutes, visiblePoints);
     refresh();
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(refresh).observe(preview);
   }
 
-  function changeMatch(next) {
-    const cutoff = slider.value === slider.max ? next.end : Math.min(Number(slider.value), next.end);
+  function changeMatch(next, at = Number(slider.value)) {
+    const cutoff = Math.min(at, next.end);
     battle = next;
     selected = null;
     enabled.clear();
@@ -316,12 +317,10 @@
       list.scrollTop += item.getBoundingClientRect().top - list.getBoundingClientRect().top;
     });
   }
-  window.addEventListener("hashchange", () => {
-    if ((location.hash === "#ai" || location.hash === "#attack-map") && battle === vanilla) {
-      slider.value = battle.end;
-      changeMatch(neo);
-    }
-  });
+  const report = document.getElementById("attack-map");
+  new MutationObserver(() => {
+    if (!report.hidden) changeMatch(neo, comparisonEnd);
+  }).observe(report, {attributes: true, attributeFilter: ["hidden"]});
   for (const button of switches) {
     button.addEventListener("click", () => changeMatch(button.dataset.match === "neo" ? neo : vanilla));
   }
@@ -329,6 +328,7 @@
     if (selected && !shown(selected)) selected = null;
     const cutoff = time(Number(slider.value));
     clock.value = cutoff;
+    document.getElementById("battle-end").textContent = time(battle.end);
     slider.setAttribute("aria-valuetext", cutoff);
     let visible = 0;
     const {visibleRoutes, visiblePoints, sampled} = traces(battle, shown, Number(slider.value));
