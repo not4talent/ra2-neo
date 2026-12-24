@@ -17,8 +17,6 @@
   };
   let battle = neo;
   const switches = [...document.querySelectorAll("[data-match]")];
-  const lengthButton = document.getElementById("match-length");
-  const comparisonEnd = vanilla.end;
   const list = document.getElementById("battle-orders");
   const slider = document.getElementById("battle-cutoff");
   const clock = document.getElementById("battle-clock");
@@ -43,8 +41,8 @@
     return element;
   }
 
-  slider.max = comparisonEnd;
-  slider.value = comparisonEnd;
+  slider.max = battle.end;
+  slider.value = battle.end;
   for (const [house, opponent] of Object.entries(battle.houses)) {
     const label = node("label", "", "battle-filter");
     label.style.setProperty("--house", opponent.colour);
@@ -104,7 +102,6 @@
       }
       houseInputs.get(house).checked = true;
       enabled.add(house);
-      if (Math.max(order.time, order.strike || 0, order.launch || 0) > Number(slider.max)) slider.max = neo.end;
       slider.value = slider.max;
       selected = order;
       render();
@@ -276,21 +273,21 @@
   for (const [key, match] of Object.entries({neo, vanilla})) {
     const preview = document.getElementById("duel-" + key);
     const paint = painter(preview);
-    const red = e => e.house === 3 && e.time <= comparisonEnd;
-    const {visibleRoutes, visiblePoints} = traces(match, red, comparisonEnd);
+    const red = e => e.house === 3 && e.time <= match.end;
+    const {visibleRoutes, visiblePoints} = traces(match, red, match.end);
     const refresh = () => paint(visibleRoutes, visiblePoints);
     refresh();
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(refresh).observe(preview);
   }
 
   function changeMatch(next) {
-    const cutoff = Math.min(Number(slider.value), comparisonEnd);
+    const cutoff = slider.value === slider.max ? next.end : Math.min(Number(slider.value), next.end);
     battle = next;
     selected = null;
     enabled.clear();
     enabled.add("3");
     for (const [house, input] of houseInputs) input.checked = house === "3";
-    slider.max = comparisonEnd;
+    slider.max = battle.end;
     slider.value = cutoff;
     const classic = battle === vanilla;
     for (const button of switches) {
@@ -313,7 +310,7 @@
     button.textContent = "Raid " + (order.id + 1) + " · " + time(order.time);
     button.addEventListener("click", () => {
       selected = selected === order ? null : order;
-      if (selected) slider.value = comparisonEnd;
+      if (selected) slider.value = battle.end;
       render();
       const item = orderButtons.get(order.id).item;
       list.scrollTop += item.getBoundingClientRect().top - list.getBoundingClientRect().top;
@@ -321,21 +318,13 @@
   }
   window.addEventListener("hashchange", () => {
     if ((location.hash === "#ai" || location.hash === "#attack-map") && battle === vanilla) {
-      slider.value = comparisonEnd;
+      slider.value = battle.end;
       changeMatch(neo);
     }
   });
   for (const button of switches) {
     button.addEventListener("click", () => changeMatch(button.dataset.match === "neo" ? neo : vanilla));
   }
-  lengthButton.addEventListener("click", () => {
-    slider.max = Number(slider.max) === comparisonEnd ? neo.end : comparisonEnd;
-    slider.value = slider.max;
-    selected = null;
-    list.scrollTop = 0;
-    render();
-  });
-
   function render() {
     if (selected && !shown(selected)) selected = null;
     const cutoff = time(Number(slider.value));
@@ -343,13 +332,9 @@
     slider.setAttribute("aria-valuetext", cutoff);
     let visible = 0;
     const {visibleRoutes, visiblePoints, sampled} = traces(battle, shown, Number(slider.value));
-    const extended = Number(slider.max) > comparisonEnd;
-    lengthButton.textContent = extended ? "First 60 minutes" : "Full NEO match · 129:04";
     for (const button of raidButtons) {
       button.setAttribute("aria-pressed", String(battle === vanilla && selected?.id === Number(button.dataset.raid)));
     }
-    document.getElementById("match-summary").textContent = extended ? "NEO · Full 129-minute recording. Switch to Vanilla to compare the first hour."
-      : "NEO mixes Kirov raids with naval flanks and beach landings. Which side do you defend next?";
     const linkedOrders = new Set([...visibleRoutes, ...visiblePoints].map(event => event.order));
     const plans = new Set(visibleRoutes.filter(r => battle === neo && fleets.has(r.order)).map(r => r.order));
     for (const order of battle.orders) {

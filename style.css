@@ -367,8 +367,6 @@ footer { margin-top: 37px; border-top: 1px solid var(--line); color: var(--muted
 .duel-switch button:hover { border-color: white; }
 .duel-switch button[aria-pressed="true"] { background: #badbff; border-color: #badbff; color: #0e213a; }
 .duel-switch button[data-match="vanilla"][aria-pressed="true"] { background: #ffd39a; border-color: #ffd39a; color: #301d07; }
-#match-length { background: var(--panel-raised); min-height: 36px; font-family: inherit; }
-#match-length:hover { border-color: var(--action); }
 .battle-order[aria-pressed="true"] { background: #374f6c; }
 @media (max-width: 600px) {
   .duel { padding: 10px; }
