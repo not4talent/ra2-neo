@@ -2,7 +2,9 @@ EA has not endorsed and does not support this product.
 
 # Ra2 NEO
 
-Solo preview · Neo transports that stop for extra passengers now stay with their landing group. Broader testing is still underway.
+Solo 41 preview · China can use an existing radar tower for stolen American paradrops. The Chinese Spy’s arrival line is quieter. The Teruel hits targeted buildings harder. Neo’s defensive Caganer spreads piles around the perimeter, and other players’ piles appear half-transparent. The guide inside this public test download still says “private preview”.
+
+Neo transports that stop for extra passengers now stay with their landing group. Broader testing is still underway.
 
 [Choose and download your solo pack](https://not4talent.github.io/ra2-neo/)
 
@@ -21,3 +23,5 @@ Before switching packs, updating or verifying game files, close the game and sel
 [Report a problem](https://github.com/not4talent/ra2-neo/issues) with your pack name, game edition and steps to reproduce it. Leave out personal information and local file paths.
 
 The [matching solo source](https://not4talent.github.io/ra2-neo/Ra2-NEO-Base-Source.zip) includes the GPLv3 code and build scripts. The game, branding and media have separate rights. See LICENSE.txt in the download for EA and Westwood Studios credits for vehicle art, effects and audio.
+
+Caganer and Chinese Spy voice lines · elevenlabs.io
