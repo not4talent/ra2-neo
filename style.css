@@ -207,8 +207,8 @@ h3 { margin: 0; font-size: 1.2rem; }
 .capture { min-width: 0; margin: 0; }
 .capture-frame { aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #6d6272; background: #141825; border-radius: 6px; }
 .capture-frame img, .capture-frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
-.capture-skirmish .capture-frame:has(> img) { position: relative; aspect-ratio: 1196 / 658; border: 0; }
-.capture-skirmish .capture-frame img { position: absolute; width: 114.214%; max-width: none; height: auto; inset: 0 auto auto 0; image-rendering: pixelated; }
+.capture-skirmish .capture-frame:has(> img) { position: relative; aspect-ratio: 2713 / 1583; border: 0; }
+.capture-skirmish .capture-frame img { position: absolute; width: 100%; max-width: none; height: auto; inset: 0 auto auto 0; image-rendering: pixelated; }
 .capture-neo-lobby .capture-frame { aspect-ratio: 482 / 380; border: 0; }
 .capture-neo-lobby .capture-frame img { object-fit: contain; }
 .capture-crates .capture-frame:has(> img) { position: relative; aspect-ratio: 25 / 9; border: 0; }
@@ -393,3 +393,12 @@ footer { margin-top: 37px; border-top: 1px solid var(--line); color: var(--muted
 @media (max-width: 800px) {
   .feature-presentation { grid-template-columns: minmax(0, 1fr); }
 }
+
+.receipt .button.primary { width:100%; min-height:60px; padding:14px 10px; margin:14px 0 10px; font-size:clamp(1.1rem, 2vw, 1.35rem); line-height:1.2; font-weight:800; }
+.capture-catalunya-edition { grid-column:1 / -1; }
+#full-neo-guide { margin:18px 0; }
+.neo-captions { display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-top:8px; }
+.neo-captions span { margin-right:4px; }
+.neo-captions button { font:inherit; font-weight:600; color:var(--ink); background:#152231; border:1px solid #657486; border-radius:4px; padding:6px 10px; min-height:36px; cursor:pointer; }
+.neo-captions button[aria-pressed=true] { background:var(--action); color:#101c2f; border-color:transparent; }
+.neo-captions button:hover { border-color:white; }

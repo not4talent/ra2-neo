@@ -237,6 +237,7 @@ function bindLanguage(controls) {
   });
  }
 document.querySelectorAll(".trailer-language").forEach(bindLanguage);
+document.querySelectorAll('.neo-captions').forEach(bindNeoCaptions);
 function presentationFor(key) {
   const story = stories.find(item => item.dataset.pack === key);
   return story?.querySelector(".showcase") || story?.querySelector(".capture-neo");
@@ -258,6 +259,7 @@ function copyPresentation(source) {
     buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === 0)));
     clip.querySelectorAll(".trailer-language").forEach(bindLanguage);
   }
+  clip.querySelectorAll('.neo-captions').forEach(bindNeoCaptions);
   return clip;
 }
 for (const detail of featureDetails) {
@@ -324,3 +326,23 @@ window.addEventListener("popstate", event => {
   else followFragment();
 });
 followFragment({ initial: true });
+
+// Let native fullscreen captions and the inline selector control the same tracks.
+function bindNeoCaptions(group) {
+  const video = group.closest('figure').querySelector('video');
+  const tracks = video.textTracks;
+  function refresh() {
+    const active = Array.from(tracks).find(t => t.mode === 'showing');
+    for (const button of group.querySelectorAll('[data-cc]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.cc === (active?.language || 'off')));
+    }
+  }
+  group.addEventListener('click', event => {
+    const choice = event.target.closest('[data-cc]');
+    if (!choice) return;
+    for (const track of tracks) track.mode = track.language === choice.dataset.cc ? 'showing' : 'disabled';
+    refresh();
+  });
+  tracks.addEventListener('change', refresh);
+  refresh();
+}
