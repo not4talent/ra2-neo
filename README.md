@@ -2,7 +2,7 @@ EA has not endorsed and does not support this product.
 
 # Ra2 NEO
 
-Solo 41 preview · China can use an existing radar tower for stolen American paradrops. The Chinese Spy’s arrival line is quieter. The Teruel hits targeted buildings harder. Neo’s defensive Caganer spreads piles around the perimeter, and other players’ piles appear half-transparent. The guide inside this public test download still says “private preview”.
+Solo 42 · When you destroy Neo’s Construction Yard, it now builds one replacement MCV instead of one in every War Factory. If that MCV gets stuck shuffling on the spot, Neo finds it another place to unpack. Setup now explains what each feature adds.
 
 Neo transports that stop for extra passengers now stay with their landing group. Broader testing is still underway.
 
