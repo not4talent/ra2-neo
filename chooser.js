@@ -346,3 +346,14 @@ function bindNeoCaptions(group) {
   tracks.addEventListener('change', refresh);
   refresh();
 }
+
+// Count download attempts separately from ZIP preparation.
+document.addEventListener("click", event => {
+  if (!event.isTrusted || location.hostname !== "not4talent.github.io") return;
+  const control = event.target.closest("#receipt button.primary, a[href$='-Base-Setup.zip']");
+  if (!control || control.disabled) return;
+  void fetch("https://abacus.jasoncameron.dev/hit/not4talent.github.io/ra2-neo-downloads", {
+    mode: "no-cors", credentials: "omit", referrerPolicy: "no-referrer",
+    cache: "no-store", keepalive: true
+  }).catch(() => {});
+}, true);
