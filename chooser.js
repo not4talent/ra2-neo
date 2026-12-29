@@ -66,7 +66,7 @@ function updateReceipt() {
     action.textContent = "Download Full Pack";
     presentation.textContent = "Menu style · " + themeNames[selection.presentation];
   }
-  const version = element("p", "Ra2 NEO - installer", "file-meta");
+  const version = element("p", "Version " + data.version.replace("Ra2 NEO ", ""), "file-meta");
   const requires = element("p", "Requires " + file.requires.join(" · "), "file-meta");
   const checksum = element("details", "", "checksum");
   checksum.append(element("summary", "File checksum"), element("code", file.name + " · SHA-256 " + file.sha256));

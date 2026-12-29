@@ -2,7 +2,14 @@ EA has not endorsed and does not support this product.
 
 # Ra2 NEO
 
-Solo 42 · When you destroy Neo’s Construction Yard, it now builds one replacement MCV instead of one in every War Factory. If that MCV gets stuck shuffling on the spot, Neo finds it another place to unpack. Setup now explains what each feature adds.
+**Solo 0.3** · [Changes since 0.1](https://not4talent.github.io/ra2-neo/#changes)
+
+- Select **Add window mode** in Setup. Switch resolutions or use borderless full screen under **Options → Set Game Resolution**. You can maximize the window. Smaller windows keep menus centered.
+- Neo can route new fleets around waters where it repeatedly lost ships.
+- Neo stops chasing parked aircraft through your base and avoids duplicate rebuild orders across Construction Yards.
+- Your version now appears at the bottom right of the main menu.
+
+To update, close RA2, back up saves, extract the new ZIP, choose **Restore original** in Setup, then reinstall and start a fresh skirmish.
 
 Neo transports that stop for extra passengers now stay with their landing group. Broader testing is still underway.
 
