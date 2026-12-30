@@ -2,9 +2,13 @@ EA has not endorsed and does not support this product.
 
 # Ra2 NEO
 
-**Solo 0.3** · [Changes since 0.1](https://not4talent.github.io/ra2-neo/#changes)
+**Solo 0.4** · [What’s new](https://not4talent.github.io/ra2-neo/#changes)
 
-- Select **Add window mode** in Setup. Switch resolutions or use borderless full screen under **Options → Set Game Resolution**. You can maximize the window. Smaller windows keep menus centered.
+Neo Kirovs and Rocketeers can occasionally follow the map boundary farther before turning toward your base. They favor directions they haven’t used recently. If there’s no clear way around, the raid follows its usual plan.
+
+**Also included from 0.3**
+
+- Select **Enable extra resolutions** in Setup. Switch resolutions or use borderless full screen under **Options → Set Game Resolution**. You can maximize the window. Smaller windows keep menus centered.
 - Neo can route new fleets around waters where it repeatedly lost ships.
 - Neo stops chasing parked aircraft through your base and avoids duplicate rebuild orders across Construction Yards.
 - Your version now appears at the bottom right of the main menu.
