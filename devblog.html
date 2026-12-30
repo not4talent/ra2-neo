@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev blog · Ra2 NEO</title><link rel="stylesheet" href="style.css?v=f568915cc8">
+<style>
+main{width:min(780px,90%);margin:56px auto}h1{font-size:clamp(2.7rem,8vw,4.6rem)}h1 span,.tag{color:var(--gold)}.tag{font-weight:750;letter-spacing:.09em;font-size:.81rem;text-transform:uppercase}article{padding:42px 0;border-top:1px solid var(--line);scroll-margin-top:6px}article h2{margin:12px 0 20px;font-size:clamp(1.7rem,5vw,2.4rem);text-transform:none;letter-spacing:-.025em}p{line-height:1.65;color:#d4ddeb;font-size:1.06rem}figure{margin:26px 0}img{display:block;width:100%;height:auto;border-radius:8px}figcaption{font-size:.92rem;color:var(--muted);margin:10px 0}main nav{display:grid;margin:25px 0 36px}main nav a{padding:10px 0;text-decoration:none;display:flex;gap:20px}main nav a:hover{text-decoration:underline}b{color:var(--ink)}.bar{flex-wrap:wrap;padding:12px 0}article a{display:inline-block}body{background:#101523}
+</style></head><body data-theme="full"><header class="masthead"><div class="wrap bar"><a class="publisher" href="./"><span class="publisher-mark">N</span>Not4Talent</a><nav><a href="./">Ra2 NEO</a><a href="./#downloads">Download 0.4</a><a href="./#guide">Install &amp; help</a></nav></div></header>
+<main><h1>Ra2 NEO <span>Dev blog</span></h1>
+<nav aria-label="Update history"><a href="#v04"><b>0.4</b> Air raids along the map edge</a><a href="#v03"><b>0.3</b> More turns for naval routes and new resolutions</a><a href="#v01"><b>0.1</b> First public release</a></nav>
+<article id="v04"><div class="tag">Solo 0.4 · 30 December 2026</div><h2>Why the Kirovs never came straight from the west</h2>
+<p>In a skirmish on Global Domination, Red’s Kirovs would approach my base from the upper left. There was a strip of open water all the way down the west side. Why didn’t they follow it and turn in beside my base?</p>
+<p>The AI needed a place to turn at least 15 cells from my buildings. On that side, the map ended before it could find one.</p>
+<figure><a href="kirov-routes-04.png"><img src="kirov-routes-04.png" width="1400" height="870" alt="The orange 0.3 raid approaches from the upper right. The green 0.4 test follows the left map edge down to the base."></a><figcaption>Two runs from the same save. Each line tracks the center of five Kirovs. We forced the western approach in the 0.4 test to check the turn. In a normal match, Neo chooses the direction.</figcaption></figure>
+<p>After the opening, each eligible Kirov or Rocketeer raid has a 10% chance to look for a different approach. Neo skips the last four directions it used for routine air raids against that player and still takes previous losses into account.</p>
+<p>The group can turn as close as nine cells from a building. The route to that turn has to stay at least eight cells from the center of each defending building, excluding walls. Individual units can fly closer as they spread out. Anti-air range stays the same.</p>
+<p>All five Kirovs reached the western turn and attacked. A separate group of 18 Rocketeers did too. If the route doesn’t fit, the raid follows its usual plan. No extra raid is launched.</p>
+<a href="./#downloads">Download Solo 0.4 →</a></article>
+<article id="v03"><div class="tag">Solo 0.3 · 29 December 2026</div><h2>More turns for naval routes</h2>
+<p>On Global Domination, Red kept losing Dreadnoughts and Sea Scorpions in the same stretch of water. Neo remembered the losses, but the detour needed more turns than the fleet could follow. Extra waypoints let new fleets sail around that area while keeping the same target.</p>
+<p>We also added windowed and borderless full-screen options with more resolutions. Choose <b>Enable extra resolutions</b> in the current installer, then use <b>Options → Set Game Resolution</b> in Red Alert 2 to change it later.</p>
+<p>Neo ground units stopped chasing parked aircraft through enemy bases, and multiple Construction Yards stopped ordering duplicate replacements for a lost building.</p></article>
+<article id="v01"><div class="tag">Solo 0.1 · December 2026</div><h2>First public release</h2>
+<p>Ra2 NEO added Neo Easy, Medium and Brutal to Red Alert 2 skirmishes. You can mix them with Classic opponents, adjust their aggression and watch them change their approach after losses.</p>
+<p>The installer lets you choose the AI on its own or add Spain, Catalunya, China, extra crate rewards and rotating autosaves.</p></article>
+<a href="./">← Back to Ra2 NEO</a></main></body></html>
