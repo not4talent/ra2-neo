@@ -33,6 +33,35 @@
         <p class="platform">Free mod · Windows · Solo skirmish · <a href="devblog.html">Dev blog · What’s new in 0.4</a></p>
         <h1 id="name"><span id="edition-name">Ra2</span> <span id="edition-accent">NEO</span></h1>
         <p class="lede" id="edition-intro">Relearn how to defend your base in Red Alert 2. Neo AI attacks from every angle with aircraft, fleets and tanks, even when the sea separates your bases. Watch out for massive assaults. Add three playable countries, four crate vehicles and rotating autosaves.</p>
+        <div id="download-tally" style="margin-top:14px;font-size:14px;line-height:1.55">
+          <strong style="font-size:18px"><span id="tally-total" style="color:var(--action);font-size:24px;font-variant-numeric:tabular-nums">111</span> downloads &amp; clicks</strong><br>
+          <a href="https://www.moddb.com/mods/ra2-neo" style="color:inherit"><span id="tally-db">82</span> ModDB downloads</a> + <span id="tally-web">29</span> site clicks
+        </div>
+        <script>
+        (() => {
+          let db = 82, web = 29;
+          function draw() {
+            for (const [key, count] of Object.entries({total: db + web, db, web}))
+              document.getElementById('tally-' + key).textContent = count.toLocaleString('en-US');
+          }
+          async function refresh(url, apply) {
+            try {
+              const res = await fetch(url, {cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer'});
+              if (!res.ok) return;
+              const {value} = await res.json();
+              if (Number.isSafeInteger(value) && value >= 0) { apply(value); draw(); }
+            } catch {}
+          }
+          function update() {
+            if (document.hidden) return;
+            refresh('https://abacus.jasoncameron.dev/get/not4talent.github.io/ra2-neo-downloads', n => web = Math.max(web,n));
+            refresh('https://raw.githubusercontent.com/not4talent/ra2-neo/main/moddb-count.json', n => db = Math.max(db,n));
+          }
+          update();
+          setInterval(update, 300000);
+          document.addEventListener('visibilitychange', update);
+        })();
+        </script>
       </div>
       <div class="game-requirement">
         <p>Requires your own copy of classic <strong>Command &amp; Conquer Red Alert 2</strong>.</p>
