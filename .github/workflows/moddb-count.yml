@@ -22,8 +22,15 @@ jobs:
           python3 - <<'PY'
           import json, pathlib, re, urllib.request, html
           path = pathlib.Path('moddb-count.json')
-          with urllib.request.urlopen('https://www.moddb.com/mods/ra2-neo',timeout=20) as r:
-              page = r.read().decode('utf8','replace')
+          import urllib.error
+          try:
+              with urllib.request.urlopen('https://www.moddb.com/mods/ra2-neo',timeout=20) as r:
+                  page = r.read().decode('utf8','replace')
+          except urllib.error.HTTPError as error:
+              if error.code != 403:
+                  raise
+              print('::warning::ModDB refused access (403). Keeping the last known count until the next hourly check.')
+              raise SystemExit(0)
           plain = ' '.join(html.unescape(re.sub('<[^>]+>', ' ', page)).split())
           hits = re.findall(r'\bDownloads\s+([0-9,]+)\s*\([\d,]+ today\)', plain, re.I)
           if len(hits)!=1:
