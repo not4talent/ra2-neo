@@ -31,37 +31,37 @@
       <div>
         
         <p class="platform">Free mod · Windows · Solo skirmish · <a href="devblog.html">Dev blog · What’s new in 0.4</a></p>
-        <h1 id="name"><span id="edition-name">Ra2</span> <span id="edition-accent">NEO</span></h1>
-        <p class="lede" id="edition-intro">Relearn how to defend your base in Red Alert 2. Neo AI attacks from every angle with aircraft, fleets and tanks, even when the sea separates your bases. Watch out for massive assaults. Add three playable countries, four crate vehicles and rotating autosaves.</p>
-        <div id="download-tally" style="margin-top:14px;font-size:14px;line-height:1.55">
-          <strong style="font-size:18px"><span id="tally-total" style="color:var(--action);font-size:24px;font-variant-numeric:tabular-nums">111</span> downloads &amp; clicks</strong><br>
-          <a href="https://www.moddb.com/mods/ra2-neo" style="color:inherit"><span id="tally-db">82</span> ModDB downloads</a> + <span id="tally-web">29</span> site clicks
+        <style>
+#top.wrap{position:relative}
+.hero-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero-heading h1{min-width:0;overflow-wrap:anywhere}
+#download-tally{display:grid;justify-items:center;gap:5px;color:white;font:700 11px/1.1 var(--title);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;text-shadow:0 2px 4px #000;background:#101419dc;border:1px solid #ffffff42;border-top:3px solid var(--hero-accent);padding:10px 12px;border-radius:4px}
+#tally-total{font:850 32px/1 var(--title);color:var(--hero-accent);letter-spacing:-.03em}
+@media(min-width:960px){#download-tally{position:absolute;right:2%;top:63px;padding:17px 38px;font-size:14px}#tally-total{font-size:52px}.hero-heading{max-width:calc(100vw - 300px)}}
+@media(max-width:520px){.hero-heading h1{font-size:clamp(29px,9vw,46px)}#download-tally{font-size:9px;padding:7px 9px}}
+</style>
+        <div class="hero-heading">
+          <h1 id="name"><span id="edition-name">Ra2</span> <span id="edition-accent">NEO</span></h1>
+          <a id="download-tally" href="https://www.moddb.com/mods/ra2-neo" title="Downloads reported by ModDB"><span id="tally-total">82</span>Downloads</a>
         </div>
         <script>
         (() => {
-          let db = 82, web = 29;
-          function draw() {
-            for (const [key, count] of Object.entries({total: db + web, db, web}))
-              document.getElementById('tally-' + key).textContent = count.toLocaleString('en-US');
-          }
-          async function refresh(url, apply) {
+          async function update() {
+            if (document.hidden) return;
             try {
-              const res = await fetch(url, {cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer'});
+              const res = await fetch('https://raw.githubusercontent.com/not4talent/ra2-neo/main/moddb-count.json', {cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer'});
               if (!res.ok) return;
               const {value} = await res.json();
-              if (Number.isSafeInteger(value) && value >= 0) { apply(value); draw(); }
+              if (Number.isSafeInteger(value) && value >= 0)
+                document.getElementById('tally-total').textContent = value.toLocaleString('en-US');
             } catch {}
-          }
-          function update() {
-            if (document.hidden) return;
-            refresh('https://abacus.jasoncameron.dev/get/not4talent.github.io/ra2-neo-downloads', n => web = Math.max(web,n));
-            refresh('https://raw.githubusercontent.com/not4talent/ra2-neo/main/moddb-count.json', n => db = Math.max(db,n));
           }
           update();
           setInterval(update, 300000);
           document.addEventListener('visibilitychange', update);
         })();
         </script>
+        <p class="lede" id="edition-intro">Relearn how to defend your base in Red Alert 2. Neo AI attacks from every angle with aircraft, fleets and tanks, even when the sea separates your bases. Watch out for massive assaults. Add three playable countries, four crate vehicles and rotating autosaves.</p>
       </div>
       <div class="game-requirement">
         <p>Requires your own copy of classic <strong>Command &amp; Conquer Red Alert 2</strong>.</p>
