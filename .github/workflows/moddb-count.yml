@@ -1,8 +1,11 @@
 name: Refresh ModDB count
 on:
   schedule:
-    - cron: '37 */6 * * *'
+    - cron: '37 * * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/moddb-count.yml']
 permissions:
   contents: write
 jobs:
@@ -26,6 +29,7 @@ jobs:
           if len(hits)!=1:
               raise SystemExit('ModDB total unavailable')
           n = int(hits[0].replace(',',''))
+          print(f'ModDB downloads: {n}')
           if n > json.loads(path.read_text())['value']:
               path.write_text(json.dumps({'value':n})+'\n')
           PY
