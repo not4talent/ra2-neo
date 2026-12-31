@@ -7,36 +7,61 @@ on:
     branches: [main]
     paths: ['.github/workflows/moddb-count.yml']
 permissions:
-  contents: write
+  contents: read
 jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      total: ${{ steps.profile.outputs.total }}
+    steps:
+      - name: Read Ra2 NEO public profile in Chrome
+        id: profile
+        run: |
+          python3 - <<'PY'
+          import html, os, re, subprocess
+          result = subprocess.run(['google-chrome','--headless','--disable-gpu','--dump-dom',
+              'https://www.moddb.com/mods/ra2-neo'], capture_output=True, timeout=70)
+          result.check_returncode()
+          page = result.stdout.decode('utf8','replace')
+          def clean(s):
+              return ' '.join(html.unescape(re.sub('<[^>]+>', ' ', s)).split())
+          if not re.search(r'<title>Ra2 NEO mod for .*?ModDB</title>', page, re.I):
+              print('::warning::ModDB profile unavailable in Chrome. Retaining last verified total.')
+              raise SystemExit(0)
+          totals = set()
+          for a in re.findall(r'<a\b[^>]*>(.*?)</a>',page,re.I|re.S):
+              match = re.fullmatch(r'([\d,]+)\s*Downloads?',clean(a),re.I)
+              if match:
+                  totals.add(int(match[1].replace(',','')))
+          if len(totals)!=1:
+              print('::warning::No unique profile download count. Retaining last verified total.')
+              raise SystemExit(0)
+          n = totals.pop()
+          print(f'ModDB downloads: {n}')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print(f'total={n}',file=f)
+          PY
   refresh:
+    needs: read
+    if: needs.read.outputs.total != ''
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           sparse-checkout: |
             moddb-count.json
           sparse-checkout-cone-mode: false
-      - name: Read public mod statistics
+      - name: Publish only a higher total
+        env:
+          TOTAL: ${{ needs.read.outputs.total }}
         run: |
           python3 - <<'PY'
-          import json, pathlib, re, urllib.request, html
+          import json, os, pathlib
           path = pathlib.Path('moddb-count.json')
-          import urllib.error
-          try:
-              with urllib.request.urlopen('https://www.moddb.com/mods/ra2-neo',timeout=20) as r:
-                  page = r.read().decode('utf8','replace')
-          except urllib.error.HTTPError as error:
-              if error.code != 403:
-                  raise
-              print('::warning::ModDB refused access (403). Keeping the last known count until the next hourly check.')
-              raise SystemExit(0)
-          plain = ' '.join(html.unescape(re.sub('<[^>]+>', ' ', page)).split())
-          hits = re.findall(r'\bDownloads\s+([0-9,]+)\s*\([\d,]+ today\)', plain, re.I)
-          if len(hits)!=1:
-              raise SystemExit('ModDB total unavailable')
-          n = int(hits[0].replace(',',''))
-          print(f'ModDB downloads: {n}')
+          n = int(os.environ['TOTAL'])
           if n > json.loads(path.read_text())['value']:
               path.write_text(json.dumps({'value':n})+'\n')
           PY
